@@ -42,9 +42,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .top-callout{right:14px;top:37px}
 .bottom-callout{left:21px;bottom:34px}
 .ticker{background:#113d70;overflow:hidden;color:#fff;height:59px;display:flex;align-items:center}
-.ticker div{white-space:nowrap;display:flex;align-items:center;gap:25px;font:500 11px "DM Mono";letter-spacing:1.4px;animation:move 25s linear infinite}
+.ticker-track{display:flex;align-items:center;width:max-content;flex:none;animation:move 28s linear infinite;will-change:transform}
+.ticker-set{display:flex;align-items:center;gap:25px;padding-right:25px;white-space:nowrap;font:500 11px "DM Mono";letter-spacing:1.4px}
 .ticker i{color:#8bb4e8;font-style:normal}
-@keyframes move{to{transform:translateX(-35%)}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}
 }
 .section{padding-top:125px;padding-bottom:125px}
 .capabilities{display:grid;grid-template-columns:1fr 1fr;gap:60px}
@@ -137,7 +138,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .top-callout{right:10px;top:22px}
 .bottom-callout{left:12px;bottom:22px}
 .ticker{height:52px}
-.ticker div{gap:18px;font-size:10px}
+.ticker-set{gap:18px;font-size:10px;padding-right:18px}
 .section{padding-top:62px;padding-bottom:62px}
 .capability-grid{grid-template-columns:1fr}
 .capability-grid article{min-height:170px;padding:18px}
