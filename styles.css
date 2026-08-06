@@ -83,11 +83,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .quote-form label{font-size:11px;font-weight:800;color:#34434d;display:grid;gap:7px}
 .quote-form input:not([type=file]),.quote-form textarea{border:1px solid #d6ddda;background:white;padding:11px;font:400 12px Manrope;resize:vertical}
 .quote-form input:focus,.quote-form textarea:focus{outline:1px solid #4b82b8}
-.upload-zone{border:1px dashed #9baeb6;padding:14px;display:flex!important;gap:12px;align-items:center;cursor:pointer}
-.upload-zone input{display:none}
-.upload-icon{width:25px;height:25px;border-radius:50%;background:#d7e6f0;color:#27629a;text-align:center;line-height:25px;font-size:15px}
-.upload-zone b{font-size:11px}
-.upload-zone small{display:block;font:400 9px "DM Mono";color:#78858b;margin-top:3px}
 .quote-form .button{width:100%;margin-top:4px}
 .form-note{font-size:9px;line-height:1.5;color:#708087;margin:0}
 .footer{height:100px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -156,8 +151,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .direct-contact a{overflow-wrap:anywhere}
 .quote-form{padding:20px;gap:13px}
 .quote-form input:not([type=file]),.quote-form textarea{font-size:16px}
-.upload-zone{align-items:flex-start}
-.upload-icon{flex:0 0 auto}
 .footer{align-items:flex-start;flex-direction:column}
 .footer-contact{order:3}
 .footer>a:last-child{order:4}

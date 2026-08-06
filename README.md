@@ -25,6 +25,6 @@ For a project repository named `prodexon`, the default address is usually `https
 
 ## Contact and quote form
 
-The site is set up with the supplied email address and WhatsApp numbers. The quote form intentionally opens a pre-filled email; selected CAD files remain on the visitor’s device and must be attached in their email app. Receiving uploads directly needs a backend service.
+The site is set up with the supplied email address and WhatsApp numbers. The quote form intentionally opens a pre-filled email for project details; customers should attach PDF drawings, STEP/STP, DXF or DWG files in their email app, or send them directly by WhatsApp. Receiving uploads directly would need a backend service.
 
 `site.webmanifest`, `sw.js`, icons, favicon, Open Graph tags, and Twitter tags are included. PWA installation and offline caching work on GitHub Pages because it uses HTTPS.
