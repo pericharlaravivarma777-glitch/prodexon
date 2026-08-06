@@ -45,7 +45,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .ticker-track{display:flex;align-items:center;width:max-content;flex:none;animation:move 28s linear infinite;will-change:transform}
 .ticker-set{display:flex;align-items:center;gap:25px;padding-right:25px;white-space:nowrap;font:500 11px "DM Mono";letter-spacing:1.4px}
 .ticker i{color:#8bb4e8;font-style:normal}
-@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(var(--ticker-distance, -50%))}
 }
 .section{padding-top:125px;padding-bottom:125px}
 .capabilities{display:grid;grid-template-columns:1fr 1fr;gap:60px}
@@ -76,9 +76,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial
 .request-inner{padding-top:95px;padding-bottom:95px;display:grid;grid-template-columns:.9fr 1.1fr;gap:100px}
 .request h2{font-size:51px}
 .request-copy>p:not(.eyebrow){font-size:13px;line-height:1.7;color:#52636f;max-width:360px;margin:25px 0}
-.direct-contact{display:flex;flex-direction:column;gap:8px}
-.direct-contact a{font-size:13px;color:#163f6e;font-weight:800;text-decoration:none}
-.direct-contact span{margin-left:8px}
+.direct-contact{display:grid;gap:10px;margin-top:28px;max-width:430px}
+.direct-contact a{display:grid;grid-template-columns:38px 1fr 22px;align-items:center;gap:12px;padding:13px 14px;background:#f7fafb;border:1px solid #cbd9df;color:#163f6e;text-decoration:none;transition:.2s}
+.direct-contact a:hover{border-color:#4d82ad;background:#fff;transform:translateX(3px)}
+.contact-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dceaf2;color:#1c568e}
+.contact-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.contact-copy b{font-size:12px}
+.contact-copy small{font-size:11px;color:#657783;overflow-wrap:anywhere}
+.contact-arrow{font-size:18px;color:#2f679c;text-align:right}
 .request-copy>small{display:block;color:#75838b;font-size:9px;line-height:1.5;margin-top:25px;max-width:290px}
 .quote-form{background:#f9faf8;padding:28px;display:grid;gap:14px}
 .quote-form label{font-size:11px;font-weight:800;color:#34434d;display:grid;gap:7px}
