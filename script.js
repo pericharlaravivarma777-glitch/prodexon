@@ -1,35 +1,40 @@
 const form = document.querySelector('#quote-form');
 const note = document.querySelector('#form-note');
+const year = document.querySelector('#year');
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
 
-const ticker = document.querySelector('.ticker');
-const tickerTrack = document.querySelector('.ticker-track');
-const tickerSet = tickerTrack?.querySelector('.ticker-set');
+if (year) year.textContent = new Date().getFullYear();
 
-function sizeTicker() {
-  if (!ticker || !tickerTrack || !tickerSet) return;
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  });
 
-  tickerTrack.querySelectorAll('[data-ticker-clone]').forEach((clone) => clone.remove());
-  const setWidth = tickerSet.getBoundingClientRect().width;
-  tickerTrack.style.setProperty('--ticker-distance', `-${setWidth}px`);
-
-  while (tickerTrack.scrollWidth < ticker.clientWidth + setWidth) {
-    const clone = tickerSet.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.dataset.tickerClone = 'true';
-    tickerTrack.append(clone);
-  }
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+    });
+  });
 }
 
-sizeTicker();
-window.addEventListener('resize', sizeTicker);
-document.fonts?.ready.then(sizeTicker);
-document.querySelector('#year').textContent = new Date().getFullYear();
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const subject = encodeURIComponent(`Quote request from ${data.get('name')}`);
-  const body = encodeURIComponent(`Hello Prodexon,\n\nI would like a quote.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nRequirements: ${data.get('details') || 'Not specified'}\n\nI will attach my PDF drawing, STEP/STP, DXF or DWG files to this email.\n\nPlease get back to me with a quote within 24 hours.`);
-  window.location.href = `mailto:info@prodexontechnologies.com?subject=${subject}&body=${body}`;
-  note.textContent = 'Your email app is opening. Please attach your drawing or CAD files before sending. We will get back to you within 24 hours.';
-});
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+if (form) {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('name') || '';
+    const email = data.get('email') || '';
+    const company = data.get('company') || 'Not specified';
+    const details = data.get('details') || 'Not specified';
+    const subject = encodeURIComponent(`Manufacturing enquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Hello Prodexon Technologies,\n\nI would like to request a quotation.\n\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nRequirements: ${details}\n\nI will attach the relevant PDF drawing, STEP/STP, DXF or DWG files to this email.\n\nPlease review and get back to me with a quotation.\n\nThank you.`
+    );
+    if (note) note.textContent = 'Your email app is opening. Please attach your drawing or CAD files before sending.';
+    window.location.href = `mailto:info@prodexontechnologies.com?subject=${subject}&body=${body}`;
+  });
+}
