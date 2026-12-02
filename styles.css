@@ -221,3 +221,25 @@ h2{font-size:clamp(38px,4vw,54px);line-height:1.08;letter-spacing:-1.8px;margin:
  .hero-bottom{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video{display:none}.service-card,.btn{transition:none}}
+
+/* PRODEXON SERVICE IMAGE TICKER */
+.service-ticker{width:100%;overflow:hidden;position:relative;padding:8px 0 20px;}
+.service-ticker-track{display:flex;align-items:stretch;width:max-content;animation:prodexonServiceScroll 58s linear infinite;will-change:transform;}
+.service-ticker-group{display:flex;flex:0 0 auto;align-items:stretch;gap:16px;padding-right:16px;}
+.service-ticker .service-card{display:flex;flex-direction:column;width:320px;flex:0 0 320px;min-width:0;border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s;}
+.service-ticker .service-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #193d5a12;}
+.service-ticker .service-image{height:205px;overflow:hidden;background:#e5edf3;}
+.service-ticker .service-image img{display:block;width:100%;height:100%;object-fit:cover;}
+.service-ticker .service-info{display:flex;justify-content:space-between;gap:12px;flex:1;min-height:142px;padding:19px;}
+.service-ticker .service-info h3{font-size:15px;margin:0 0 9px;}
+.service-ticker .service-info p{font-size:11px;line-height:1.7;color:var(--muted);margin:0;}
+.service-ticker .service-info>a{flex:0 0 auto;font-size:20px;color:var(--blue);text-decoration:none;}
+.service-ticker:hover .service-ticker-track{animation-play-state:paused;}
+@keyframes prodexonServiceScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(max-width:720px){
+ .service-ticker .service-card{width:275px;flex-basis:275px;}
+ .service-ticker .service-image{height:180px;}
+ .service-ticker .service-info{min-height:132px;padding:15px;}
+ .service-ticker .service-info h3{font-size:14px;}
+}
+@media(prefers-reduced-motion:reduce){.service-ticker{overflow-x:auto;}.service-ticker-track{animation:none;}.service-ticker-group[aria-hidden="true"]{display:none;}}
